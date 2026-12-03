@@ -12,32 +12,50 @@ on:
         options: [manual, cloudflare]
         default: manual
 
+  schedule:
+    - cron: '22,52 * * * *'
+
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: "velic-shorts-${{ inputs.mode == 'queue-audit' && 'audit' || 'production' }}"
   cancel-in-progress: false
 
 jobs:
   render:
-    if: inputs.mode != 'queue-publish' || vars.VELIC_AUTO == 'true'
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode != 'queue-publish') || vars.VELIC_AUTO == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 14
     env:
+      VELIC_RUN_MODE: ${{ github.event_name == 'schedule' && 'queue-publish' || inputs.mode }}
       MATON_API_KEY: ${{ secrets.MATON_API_KEY }}
       MATON_VELIC_CONNECTION: ${{ secrets.MATON_VELIC_CONNECTION }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Check whether Cloudflare already handled this interval
+        id: fallback
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cutoff=$(date -u -d '28 minutes ago' +%s)
+          handled=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/velic-shorts.yml/runs?event=workflow_dispatch&per_page=10" |
+            jq --argjson cutoff "$cutoff" 'any(.workflow_runs[];
+              .display_title == "Velic Studio Shorts / Cloudflare" and
+              (.created_at | fromdateiso8601) >= $cutoff and
+              (.status != "completed" or .conclusion == "success"))')
+          echo "handled=$handled" >> "$GITHUB_OUTPUT"
       - name: Check the Velic queue and quota
         id: queue
-        if: inputs.mode == 'queue-publish'
+        if: env.VELIC_RUN_MODE == 'queue-publish' && steps.fallback.outputs.handled != 'true'
         env:
           VELIC_MODE: queue-check
         run: python3 -u shorts/render.py
       - name: Check media tools
-        if: inputs.mode != 'queue-publish' || steps.queue.outputs.ready == 'true'
+        if: env.VELIC_RUN_MODE != 'queue-publish' || steps.queue.outputs.ready == 'true'
         run: |
           if ! command -v ffmpeg || ! command -v ffprobe; then
             tools="$RUNNER_TEMP/velic-ffmpeg"
@@ -52,12 +70,12 @@ jobs:
             echo "$tools" >> "$GITHUB_PATH"
           fi
       - name: Prepare the reviewed narration voice
-        if: inputs.mode != 'queue-publish' || steps.queue.outputs.ready == 'true'
+        if: env.VELIC_RUN_MODE != 'queue-publish' || steps.queue.outputs.ready == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install the approved narration model
-        if: inputs.mode != 'queue-publish' || steps.queue.outputs.ready == 'true'
+        if: env.VELIC_RUN_MODE != 'queue-publish' || steps.queue.outputs.ready == 'true'
         run: |
           python3 -m venv "$RUNNER_TEMP/space-voice"
           "$RUNNER_TEMP/space-voice/bin/python" -m pip install -q kokoro-onnx==0.6.0 soundfile==0.13.1 cryptography==50.0.1
@@ -70,9 +88,9 @@ jobs:
           echo "VELIC_NARRATOR_PY=$RUNNER_TEMP/space-voice/bin/python" >> "$GITHUB_ENV"
           echo "VELIC_VOICE_DIR=$voice_dir" >> "$GITHUB_ENV"
       - name: Render the Velic Studio Short
-        if: inputs.mode != 'queue-publish' || steps.queue.outputs.ready == 'true'
+        if: env.VELIC_RUN_MODE != 'queue-publish' || steps.queue.outputs.ready == 'true'
         env:
-          VELIC_MODE: ${{ inputs.mode }}
+          VELIC_MODE: ${{ env.VELIC_RUN_MODE }}
           VELIC_FOOTAGE_KEY: ${{ secrets.VELIC_FOOTAGE_KEY }}
         run: '"$VELIC_NARRATOR_PY" -u shorts/render.py'
       - name: Keep the rendered preview
