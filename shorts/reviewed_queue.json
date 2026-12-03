@@ -1,0 +1,39 @@
+[
+  {
+    "topic_id": "dragon-dogfight-sky-ring",
+    "available_from": "2026-12-04",
+    "title": "Roblox Dragon Chase Goes Sideways at the Sky Ring",
+    "scenes": [
+      {
+        "asset_id": "dragon-dogfight-sky-ring-1",
+        "caption": "HE FLEW RIGHT INTO A TRAP",
+        "voice": "Watch the ring. I thought I had a clean chase until that green blast came straight across my screen."
+      },
+      {
+        "asset_id": "dragon-dogfight-sky-ring-2",
+        "caption": "A CLEAN LINE TOWARD THE ISLAND",
+        "voice": "A few seconds earlier, the island looked wide open. I stayed low over the water and pointed straight toward it."
+      },
+      {
+        "asset_id": "dragon-dogfight-sky-ring-3",
+        "caption": "THE TARGET CHANGES DIRECTION",
+        "voice": "Then the other dragon pulls me higher. The second I turn after it, the island and that ring start filling the screen."
+      },
+      {
+        "asset_id": "dragon-dogfight-sky-ring-4",
+        "caption": "THE RING FILLS YOUR VIEW",
+        "voice": "This is where it gets messy. There's fire in front of me, an island underneath, and suddenly the other dragon is off to the side."
+      },
+      {
+        "asset_id": "dragon-dogfight-sky-ring-5",
+        "caption": "THE HIT COMES FROM THE SIDE",
+        "voice": "The hit knocks the camera away. I lose the angle and have to track the fight again while the dragons are still moving."
+      },
+      {
+        "asset_id": "dragon-dogfight-sky-ring-6",
+        "caption": "THE CHASE STARTS OVER",
+        "voice": "Watch how the view drops back out over the water. That quick reset is what changes the whole chase."
+      }
+    ]
+  }
+]

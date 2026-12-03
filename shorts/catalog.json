@@ -1,0 +1,74 @@
+[
+  {
+    "id": "dragon-dogfight-sky-ring",
+    "question": "What changed the chase in this Roblox dragon fight?",
+    "hashtags": "#Shorts #Roblox #RobloxGameplay",
+    "tags": [
+      "Roblox dragon combat",
+      "Roblox gameplay",
+      "dragon dogfight",
+      "Roblox flying game",
+      "dragon PvP"
+    ],
+    "summary": "A Roblox aerial dragon chase goes sideways near a sky ring. Follow the turn, the blast, and the reset in this gameplay breakdown.",
+    "sources": [
+      "Original gameplay capture recorded in Roblox."
+    ],
+    "assets": [
+      {
+        "id": "dragon-dogfight-sky-ring-1",
+        "download": "https://github.com/watcharaponthod-code/velic-studio-actions/releases/download/gameplay-intake-v1/dragon-dogfight.v1.enc",
+        "sha256": "663e6058dcb898fb8ee1177f2ff819751fd065641e554c63b4b2c12183b174bd",
+        "credit": "Velic Studio original Roblox gameplay",
+        "source": "Recorded gameplay capture",
+        "in_point": 14.0,
+        "end": 19.3
+      },
+      {
+        "id": "dragon-dogfight-sky-ring-2",
+        "download": "https://github.com/watcharaponthod-code/velic-studio-actions/releases/download/gameplay-intake-v1/dragon-dogfight.v1.enc",
+        "sha256": "663e6058dcb898fb8ee1177f2ff819751fd065641e554c63b4b2c12183b174bd",
+        "credit": "Velic Studio original Roblox gameplay",
+        "source": "Recorded gameplay capture",
+        "in_point": 0.0,
+        "end": 5.2
+      },
+      {
+        "id": "dragon-dogfight-sky-ring-3",
+        "download": "https://github.com/watcharaponthod-code/velic-studio-actions/releases/download/gameplay-intake-v1/dragon-dogfight.v1.enc",
+        "sha256": "663e6058dcb898fb8ee1177f2ff819751fd065641e554c63b4b2c12183b174bd",
+        "credit": "Velic Studio original Roblox gameplay",
+        "source": "Recorded gameplay capture",
+        "in_point": 5.2,
+        "end": 9.7
+      },
+      {
+        "id": "dragon-dogfight-sky-ring-4",
+        "download": "https://github.com/watcharaponthod-code/velic-studio-actions/releases/download/gameplay-intake-v1/dragon-dogfight.v1.enc",
+        "sha256": "663e6058dcb898fb8ee1177f2ff819751fd065641e554c63b4b2c12183b174bd",
+        "credit": "Velic Studio original Roblox gameplay",
+        "source": "Recorded gameplay capture",
+        "in_point": 9.7,
+        "end": 14.0
+      },
+      {
+        "id": "dragon-dogfight-sky-ring-5",
+        "download": "https://github.com/watcharaponthod-code/velic-studio-actions/releases/download/gameplay-intake-v1/dragon-dogfight.v1.enc",
+        "sha256": "663e6058dcb898fb8ee1177f2ff819751fd065641e554c63b4b2c12183b174bd",
+        "credit": "Velic Studio original Roblox gameplay",
+        "source": "Recorded gameplay capture",
+        "in_point": 19.3,
+        "end": 24.2
+      },
+      {
+        "id": "dragon-dogfight-sky-ring-6",
+        "download": "https://github.com/watcharaponthod-code/velic-studio-actions/releases/download/gameplay-intake-v1/dragon-dogfight.v1.enc",
+        "sha256": "663e6058dcb898fb8ee1177f2ff819751fd065641e554c63b4b2c12183b174bd",
+        "credit": "Velic Studio original Roblox gameplay",
+        "source": "Recorded gameplay capture",
+        "in_point": 24.2,
+        "end": 29.65
+      }
+    ]
+  }
+]
